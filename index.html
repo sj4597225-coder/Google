@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sign in - google Accounts</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #202124;
+            font-family: 'google Sans', Roboto, Arial, sans-serif;
+        }
+
+        .card {
+            background: #131314;
+            border-radius: 28px;
+            width: 900px;
+            max-width: 95vw;
+            padding: 48px 64px 32px;
+            color: #e8eaed;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 40px;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .logo span:nth-child(1) {
+            color: #4285F4;
+        }
+
+        .logo span:nth-child(2) {
+            color: #EA4335;
+        }
+
+        .logo span:nth-child(3) {
+            color: #FBBC05;
+        }
+
+        .logo span:nth-child(4) {
+            color: #4285F4;
+        }
+
+        .logo span:nth-child(5) {
+            color: #34A853;
+        }
+
+        .logo span:nth-child(6) {
+            color: #EA4335;
+        }
+
+        .content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 60px;
+        }
+
+        .left h1 {
+            font-size: 32px;
+            font-weight: 400;
+            margin: 0 0 8px;
+            color: #e8eaed;
+        }
+
+        .left p {
+            font-size: 16px;
+            color: #e8eaed;
+            margin: 0;
+        }
+
+        .right {
+            flex: 1;
+            max-width: 380px;
+            padding-top: 4px;
+        }
+
+        .field {
+            position: relative;
+            margin-top: 8px;
+        }
+
+        .field label {
+            position: absolute;
+            top: -9px;
+            left: 12px;
+            background: #131314;
+            padding: 0 4px;
+            font-size: 12px;
+            color: #8ab4f8;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 14px 15px;
+            border-radius: 4px;
+            border: 1px solid #8ab4f8;
+            background: transparent;
+            color: #e8eaed;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .forgot {
+            display: inline-block;
+            margin-top: 12px;
+            color: #8ab4f8;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .guest {
+            margin-top: 48px;
+            font-size: 14px;
+            color: #e8eaed;
+            line-height: 1.5;
+        }
+
+        .guest a {
+            color: #8ab4f8;
+            text-decoration: none;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .create {
+            color: #8ab4f8;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .next {
+            background: #a8c7fa;
+            color: #062e6f;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .next:hover {
+            background: #93b8f5;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="logo">
+            <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+        </div>
+        <div class="content">
+            <div class="left">
+                <h1>Sign in</h1>
+                <p>Use your google Account</p>
+            </div>
+            <div class="right">
+                <div class="field">
+                    <label>Email or phone</label>
+                    <input type="text" id="email" autofocus>
+                </div>
+
+                <a href="#" class="forgot">Forgot email?</a>
+                <div class="guest">
+                    Not your computer? Use Guest mode to sign in privately.
+                    <a href="#">Learn more about using Guest mode</a>
+                </div>
+                <div class="footer">
+                    <button class="create" onclick="alert('Account creation is not available in demo mode.')">Create
+                        account</button>
+                    <button class="next" id="next-btn">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const emailInput = document.getElementById('email');
+        const nextBtn = document.getElementById('next-btn');
+        const errorText = document.getElementById('error-text');
+        const field = document.querySelector('.field');
+
+        function handleNext() {
+            const emailVal = emailInput.value.trim();
+            if (!emailVal) {
+                field.classList.add('error');
+                errorText.style.display = 'flex';
+                errorText.querySelector('.msg').textContent = 'Enter an email or phone number';
+                return;
+            }
+
+            // Allow general email or phone formats
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const phoneRegex = /^\+?[0-9\s\-]{7,15}$/;
+
+            if (!emailRegex.test(emailVal) && !phoneRegex.test(emailVal)) {
+                field.classList.add('error');
+                errorText.style.display = 'flex';
+                errorText.querySelector('.msg').textContent = 'Couldn\'t find your google Account';
+                return;
+            }
+
+            // Clear error
+            field.classList.remove('error');
+            errorText.style.display = 'none';
+
+            // Store in localStorage
+            localStorage.setItem('google_email', emailVal);
+
+            // Redirect to password page
+            window.location.href = 'login.html';
+        }
+
+        nextBtn.addEventListener('click', handleNext);
+        emailInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                handleNext();
+            }
+        });
+
+        emailInput.addEventListener('input', function () {
+            field.classList.remove('error');
+            errorText.style.display = 'none';
+        });
+    </script>
+</body>
+
+</html>
